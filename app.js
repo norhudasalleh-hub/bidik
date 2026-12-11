@@ -13,7 +13,7 @@
   var L = {
     ms: {
       meta1: "Pameran dibuka 22 Disember 2026 | Undian ditutup 3 Januari 2027",
-      nav_all: "Semua Pameran", nav_about: "Tentang", nav_how: "Cara Mengundi", nav_report: "Aduan", nav_vote: "Undi Sekarang",
+      nav_home: "Laman Utama", nav_all: "Semua Pameran", nav_about: "Tentang", nav_how: "Cara Mengundi", nav_report: "Aduan", nav_vote: "Undi Sekarang",
       how_h: "Cara mengundi",
       how: ["Pilih pameran yang anda mahu nilai.", "Tekan butang undi pada halaman pameran itu. Anda dibawa ke borang Google dan perlu log masuk dengan akaun Google.", "Nilaikan dua perkara dengan 1 hingga 5 bintang, iaitu Daya Tarikan Visual serta Impak dan Keterlibatan."],
       how_n: "Satu akaun Google, satu undian bagi setiap pameran. Undian dibuka 22 Disember 2026 hingga 3 Januari 2027.",
@@ -54,7 +54,7 @@
     },
     en: {
       meta1: "Exhibition opens 22 December 2026 | Voting closes 3 January 2027",
-      nav_all: "All Exhibitions", nav_about: "About", nav_how: "How to Vote", nav_report: "Report", nav_vote: "Vote Now",
+      nav_home: "Home", nav_all: "All Exhibitions", nav_about: "About", nav_how: "How to Vote", nav_report: "Report", nav_vote: "Vote Now",
       how_h: "How to vote",
       how: ["Choose the exhibition you want to rate.", "Press the vote button on that exhibition's page. You will be taken to a Google form and need to sign in with a Google account.", "Rate two things from 1 to 5 stars, namely Visual Appeal and Impact and Engagement."],
       how_n: "One Google account, one vote per exhibition. Voting runs from 22 December 2026 to 3 January 2027.",
@@ -152,7 +152,7 @@
     var nv = document.getElementById("nav"), h = base || "./";
     if (nv) {
       nv.setAttribute("aria-label", T("menu"));
-      nv.innerHTML = '<a href="' + h + '#pameran">' + esc(T("nav_all")) + '</a><a href="' + h + '#tentang">' + esc(T("nav_about")) + '</a><a href="' + h + '#cara">' + esc(T("nav_how")) + "</a>" +
+      nv.innerHTML = '<a href="' + h + '" class="nav-home">' + esc(T("nav_home")) + '</a><a href="' + h + '#pameran">' + esc(T("nav_all")) + '</a><a href="' + h + '#tentang">' + esc(T("nav_about")) + '</a><a href="' + h + '#cara">' + esc(T("nav_how")) + "</a>" +
         (C.ADUAN_URL ? '<a href="' + esc(C.ADUAN_URL) + '" target="_blank" rel="noopener">' + esc(T("nav_report")) + "</a>" : "") +
         '<a class="vote-link" href="' + h + '#pameran">' + esc(T("nav_vote")) + "</a>";
     }
