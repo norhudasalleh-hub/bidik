@@ -37,7 +37,7 @@
       hero: "Foto pembuka", eyebrow: "Pameran foto dalam talian", go: "Lihat pameran", lensa: "Sabah dalam lensa", lensa_n: "Foto-foto ini dirakam oleh pensyarah kursus pada 2018, dari Bukit Perahu dan Kundasang hingga Likas. Setiap satunya hanya sudut kecil Sabah, namun bersama-sama ia menunjukkan betapa kaya dan uniknya tempat kita untuk diceritakan. Itulah semangat BIDIK Cerita Kita, iaitu membidik keunikan Sabah dengan lensa sendiri. Klik foto untuk membaca kisah di sebaliknya.", info: "Tentang foto ini", src: "Sumber", close: "Tutup",
       sec: "Pameran pelajar", all: "Semua", filt: "Tapis mengikut tema", shuffle: "Susun semula secara rawak",
       note: " pameran. Susunan paparan dirawakkan setiap kali laman dibuka. Tema digunakan untuk menapis paparan dan tidak dinilai.",
-      none: "Tiada pameran dalam tema ini.",
+      none: "Tiada pameran dalam tema ini.", grp: "Budaya", sub_all: "Semua budaya", sub_bud: "Warisan dan tradisi",
       themes: THEMES,
       back: "Kembali ke semua pameran", by: "Oleh ",
       ad: "Iklan Pameran", psa: "Iklan Khidmat Masyarakat (PSA)", kredit: "Kredit reka bentuk. ",
@@ -78,7 +78,7 @@
       hero: "Opening photo", eyebrow: "Online photo exhibition", go: "See the exhibitions", lensa: "Sabah through the lens", lensa_n: "These photos were taken by the course lecturer in 2018, from Bukit Perahu and Kundasang to Likas. Each is only a small corner of Sabah, yet together they show how rich and unique our place is to tell stories about. That is the spirit of BIDIK Cerita Kita, which is to aim at the uniqueness of Sabah through our own lens. Click a photo to read the story behind it.", info: "About this photo", src: "Sources", close: "Close",
       sec: "Student exhibitions", all: "All", filt: "Filter by theme", shuffle: "Shuffle again",
       note: " exhibitions. The display order is shuffled each time the site loads. Themes are for filtering only and are not assessed.",
-      none: "No exhibitions in this theme.",
+      none: "No exhibitions in this theme.", grp: "Culture", sub_all: "All culture", sub_bud: "Heritage and tradition",
       themes: ["Flora and fauna", "Culture", "Way of life", "Craft", "Food", "Ethnic motifs"],
       back: "Back to all exhibitions", by: "By ",
       ad: "Exhibition Advertisement", psa: "Public Service Announcement (PSA)", kredit: "Design credits. ",
@@ -100,7 +100,8 @@
   function T(k) { return (L[lang] && L[lang][k] != null) ? L[lang][k] : L.ms[k]; }
   function themeLabel(t) { var i = THEMES.indexOf(t); return i > -1 ? T("themes")[i] : t; }
 
-  var filter = "";
+  var filter = "", subf = "";
+  var BUD = ["Budaya", "Cara hidup", "Kraf", "Makanan", "Motif etnik"];
   var list = [];
   var order = [];
   var current = null;
@@ -263,7 +264,7 @@
   }
 
   function cardsHtml() {
-    var cards = order.filter(function (e) { return !filter || e.kat === filter; }).map(function (e) {
+    var cards = order.filter(function (e) { return !filter || (filter === "BUDAYA" ? (BUD.indexOf(e.kat) > -1 && (!subf || e.kat === subf)) : e.kat === filter); }).map(function (e) {
       return '<a class="card" href="' + base + "pameran/" + esc(e.kod) + '.html"><img src="' + img(e.kod, 1, true) +
         '" alt="' + esc(e.foto[0].kapsyen) + '" loading="lazy"><span class="body"><span class="kod">' + esc(e.kod) + " | " + esc(themeLabel(e.kat)) +
         "</span><h3>" + esc(e.tajuk) + "</h3><p>" + esc(e.pena) + "</p></span></a>";
@@ -272,10 +273,15 @@
   }
 
   function chipsHtml() {
-    return [""].concat(THEMES).map(function (c) {
-      return '<button class="chip" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === filter) + '">' +
-        esc(c ? themeLabel(c) : T("all")) + "</button>";
-    }).join("");
+    function chip(attr, val, label, on) {
+      return '<button class="chip" type="button" ' + attr + '="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + "</button>";
+    }
+    var top = chip("data-cat", "", T("all"), filter === "") + chip("data-cat", "Flora dan fauna", themeLabel("Flora dan fauna"), filter === "Flora dan fauna") +
+      chip("data-cat", "BUDAYA", T("grp"), filter === "BUDAYA");
+    if (filter !== "BUDAYA") return top;
+    var sub = chip("data-sub", "", T("sub_all"), subf === "");
+    BUD.forEach(function (c) { sub += chip("data-sub", c, c === "Budaya" ? T("sub_bud") : themeLabel(c), subf === c); });
+    return top + '<div class="subchips" role="group">' + sub + "</div>";
   }
 
   function home() {
@@ -526,7 +532,8 @@
     } else if (t.hasAttribute("data-close")) { hideInfo(t.getAttribute("data-close")); }
     else if (t.id === "reshuffle") { order = shuffle(list); refreshGrid(); }
     else if (t.id === "share") share(t);
-    else if (t.hasAttribute("data-cat")) { filter = t.getAttribute("data-cat"); refreshGrid(); }
+    else if (t.hasAttribute("data-cat")) { filter = t.getAttribute("data-cat"); subf = ""; refreshGrid(); }
+    else if (t.hasAttribute("data-sub")) { subf = t.getAttribute("data-sub"); refreshGrid(); }
   });
 
   window.addEventListener("resize", placeHeader);

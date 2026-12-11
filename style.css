@@ -260,3 +260,7 @@ footer a:hover{color:#fff}
 .cover-tag,.cover-meta{text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .cover-meta{opacity:1}
 @media (max-width:760px){.cover{height:clamp(480px,calc(100svh - 300px),600px)}.cover::after{background:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,.3) 40%,rgba(8,12,14,.78) 68%,rgba(8,12,14,.92) 100%)}}
+
+/* penapis dua aras */
+.chips .subchips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 0 14px;border-left:2px solid var(--accent);margin-top:4px}
+.chips .subchips .chip{font-size:13px}
