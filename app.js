@@ -17,7 +17,7 @@
       how_h: "Cara mengundi",
       how: ["Pilih pameran yang anda mahu nilai.", "Tekan butang undi pada halaman pameran itu. Anda dibawa ke borang Google dan perlu log masuk dengan akaun Google.", "Nilaikan dua perkara dengan 1 hingga 5 bintang, iaitu Daya Tarikan Visual serta Impak dan Keterlibatan."],
       how_n: "Satu akaun Google, satu undian bagi setiap pameran. Undian dibuka 22 Disember 2026 hingga 3 Januari 2027.",
-      bc_home: "Laman Utama", prev: "Pameran sebelumnya", next: "Pameran seterusnya", others: "Pameran lain",
+      yes: "Ya", bc_home: "Laman Utama", prev: "Pameran sebelumnya", next: "Pameran seterusnya", others: "Pameran lain",
       lb_x: "Tutup", lb_p: "Foto sebelumnya", lb_n: "Foto seterusnya", zoom: "Besarkan foto",
       menu: "Menu utama",
       tag: "Pameran foto dalam talian pelajar AK21903 Komunikasi Foto Digital, UMS. Konsep keunikan Sabah.",
@@ -58,7 +58,7 @@
       how_h: "How to vote",
       how: ["Choose the exhibition you want to rate.", "Press the vote button on that exhibition's page. You will be taken to a Google form and need to sign in with a Google account.", "Rate two things from 1 to 5 stars, namely Visual Appeal and Impact and Engagement."],
       how_n: "One Google account, one vote per exhibition. Voting runs from 22 December 2026 to 3 January 2027.",
-      bc_home: "Home", prev: "Previous exhibition", next: "Next exhibition", others: "More exhibitions",
+      yes: "Yes", bc_home: "Home", prev: "Previous exhibition", next: "Next exhibition", others: "More exhibitions",
       lb_x: "Close", lb_p: "Previous photo", lb_n: "Next photo", zoom: "Enlarge photo",
       menu: "Main menu",
       tag: "Online photo exhibition by AK21903 Digital Photo Communication students, UMS. Concept: the uniqueness of Sabah.",
@@ -348,14 +348,30 @@
     return '<figure class="poster"><span class="genre">' + esc(label) + "</span>" + zoomBtn(e, n, e.foto[n - 1], "") + "</figure>";
   }
 
+  // Sesetengah pelajar menyalin nama medan daripada templat ke dalam jawapan ("ISO 64", "Kapsyen Kota Kinabalu").
+  // Nama medan di hadapan dibuang semasa paparan sahaja. Data asal tidak diubah.
+  var LABRE = {
+    peranti: /^\s*peranti\s*[:\-\u2013.]?\s*/i, iso: /^\s*iso\s*[:\-\u2013.]?\s*/i,
+    pengatup: /^\s*(kelajuan\s+pengatup|pengatup|kelajuan)\s*[:\-\u2013.]?\s*/i, bukaan: /^\s*bukaan\s*[:\-\u2013.]?\s*/i,
+    tarikh: /^\s*tarikh\s*[:\-\u2013.]?\s*/i, lokasi: /^\s*lokasi\s*[:\-\u2013.]?\s*/i,
+    suntingan: /^\s*suntingan(\s+dibuat)?\s*[:\-\u2013.]?\s*/i, kapsyen: /^\s*kapsyen\s*[:\-\u2013.]?\s*/i
+  };
+  function clean(k, v) {
+    if (!v) return "";
+    var r = LABRE[k] ? String(v).replace(LABRE[k], "") : String(v);
+    if (!r && k === "suntingan") return T("yes");
+    return r;
+  }
+
   function journo(e, i) {
     var f = e.foto[i];
     var lab = T("rows");
     var rows = ROWS.map(function (k, j) {
-      return f[k] ? "<div><dt>" + esc(lab[j]) + "</dt><dd>" + esc(f[k]) + "</dd></div>" : "";
+      var v = clean(k, f[k]);
+      return v ? "<div><dt>" + esc(lab[j]) + "</dt><dd>" + esc(v) + "</dd></div>" : "";
     }).join("");
     return '<article class="photo ' + (i % 2 ? "rev" : "") + '"><div class="frame">' + zoomBtn(e, i + 1, f, "") + '</div><div class="ptxt"><span class="genre">' + esc(T("foto")) + (i + 1) +
-      '</span><p class="cap">' + esc(f.kapsyen) + '</p><dl class="tech">' + rows + "</dl></div></article>";
+      '</span><p class="cap">' + esc(clean("kapsyen", f.kapsyen)) + '</p><dl class="tech">' + rows + "</dl></div></article>";
   }
 
   function jalur(e) {
