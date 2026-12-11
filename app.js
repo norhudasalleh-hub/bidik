@@ -42,7 +42,7 @@
       back: "Kembali ke semua pameran", by: "Oleh ",
       ad: "Iklan Pameran", psa: "Iklan Khidmat Masyarakat (PSA)", kredit: "Kredit reka bentuk. ",
       stmt: "Catatan Pameran", journo: "Foto Kewartawanan", foto: "Foto ",
-      rows: ["Peranti", "ISO", "Kelajuan pengatup", "Bukaan", "Tarikh", "Lokasi", "Suntingan dibuat"],
+      rows: ["Peranti", "Kepekaan cahaya (ISO)", "Kelajuan pengatup (shutter speed)", "Bukaan (aperture)", "Tarikh", "Lokasi", "Suntingan dibuat"],
       v_h: "Undi pameran ini", v_lead: "Undian anda berdasarkan dua foto kewartawanan di atas.",
       v_fine: "Anda dibawa ke borang Google dan perlu log masuk dengan akaun Google. Nilaikan dua perkara dengan 1 hingga 5 bintang, iaitu Daya Tarikan Visual serta Impak dan Keterlibatan. Satu akaun Google, satu undian bagi setiap pameran. Pelajar tidak boleh mengundi pameran sendiri. Markah dikira daripada purata bintang, bukan bilangan undian. E-mel anda hanya digunakan untuk menyemak undian pendua dan dipadam selepas markah dimuktamadkan.",
       v_btn: "Undi pameran ini", v_before: "Undian dibuka pada 22 Disember 2026.",
@@ -356,18 +356,57 @@
     tarikh: /^\s*tarikh\s*[:\-\u2013.]?\s*/i, lokasi: /^\s*lokasi\s*[:\-\u2013.]?\s*/i,
     suntingan: /^\s*suntingan(\s+dibuat)?\s*[:\-\u2013.]?\s*/i, kapsyen: /^\s*kapsyen\s*[:\-\u2013.]?\s*/i
   };
-  function clean(k, v) {
+  var MON = { jan: 0, januari: 0, january: 0, feb: 1, februari: 1, february: 1, mar: 2, mac: 2, march: 2, apr: 3, april: 3, may: 4, mei: 4,
+    jun: 5, june: 5, jul: 6, julai: 6, july: 6, aug: 7, ogos: 7, august: 7, sep: 8, sept: 8, september: 8, oct: 9, okt: 9, october: 9, okt_: 9,
+    nov: 10, november: 10, dec: 11, dis: 11, december: 11, disember: 11 };
+  var MONN = { ms: ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"],
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] };
+  function longDate(d, m, y) {
+    y = +y; if (y < 100) y += 2000;
+    if (m < 0 || m > 11 || d < 1 || d > 31) return null;
+    return +d + " " + MONN[lang][m] + " " + y;
+  }
+  // Seragamkan bentuk tulisan sahaja. Nilai yang tidak sepadan dengan corak yang jelas dibiarkan seperti ditulis pelajar.
+  function norm(k, v) {
+    var m, t = String(v).trim();
+    if (k === "pengatup") {
+      if ((m = t.match(/^1\s*\/\s*(\d{1,5})\s*(?:s|sec|secs|saat|second|seconds)?\.?$/i))) return "1/" + m[1] + " s";
+      if ((m = t.match(/^(\d+(?:\.\d+)?)\s*(?:s|sec|secs|saat|second|seconds)$/i))) return m[1] + " s";
+    } else if (k === "bukaan") {
+      if ((m = t.match(/^(?:[fF\u0192]\s*)*\/?\s*(\d+(?:\.\d+)?)$/))) return "f/" + m[1];
+    } else if (k === "peranti") {
+      return t.replace(/\biphone\s*(\d)/ig, "iPhone $1").replace(/\biphone\b/ig, "iPhone");
+    } else if (k === "tarikh") {
+      if ((m = t.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{2,4})$/))) return longDate(m[1], +m[2] - 1, m[3]) || t;
+      if ((m = t.match(/^(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})$/)) && MON[m[2].toLowerCase()] != null) return longDate(m[1], MON[m[2].toLowerCase()], m[3]);
+      if ((m = t.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/)) && MON[m[1].toLowerCase()] != null) return longDate(m[2], MON[m[1].toLowerCase()], m[3]);
+    }
+    return t;
+  }
+  // Satu medan kadang-kadang mengandungi nilai untuk beberapa foto ("FOTO 1 - 20 FOTO 2 - 50") atau teks medan lain yang tersalin.
+  function perFoto(r, idx) {
+    var re = /FOTO\s*(\d)\s*[-\u2013:]?\s*([^]*?)(?=\s*FOTO\s*\d|$)/gi, m, got = {}, n = 0;
+    while ((m = re.exec(r))) { got[m[1]] = m[2].trim(); n++; }
+    return n && got[idx + 1] ? got[idx + 1] : r;
+  }
+  function clean(k, v, idx) {
     if (!v) return "";
-    var r = LABRE[k] ? String(v).replace(LABRE[k], "") : String(v);
+    var r = String(v);
+    if (idx != null && /FOTO\s*\d/i.test(r)) r = perFoto(r, idx).replace(/^(?:ISO|f\/?)\s*/i, k === "iso" ? "" : "$&");
+    r = LABRE[k] ? r.replace(LABRE[k], "") : r;
+    if (k === "iso") {
+      var mi = r.match(/^(\d{2,5})\s+(.*)$/);
+      if (mi && (/^(kelajuan|1\s*\/)/i.test(mi[2]) || mi[2].replace(/[\s,]/g, "") === mi[1])) r = mi[1];
+    }
     if (!r && k === "suntingan") return T("yes");
-    return r;
+    return r && k !== "kapsyen" ? norm(k, r) : r;
   }
 
   function journo(e, i) {
     var f = e.foto[i];
     var lab = T("rows");
     var rows = ROWS.map(function (k, j) {
-      var v = clean(k, f[k]);
+      var v = clean(k, f[k], i);
       return v ? "<div><dt>" + esc(lab[j]) + "</dt><dd>" + esc(v) + "</dd></div>" : "";
     }).join("");
     return '<article class="photo ' + (i % 2 ? "rev" : "") + '"><div class="frame">' + zoomBtn(e, i + 1, f, "") + '</div><div class="ptxt"><span class="genre">' + esc(T("foto")) + (i + 1) +
