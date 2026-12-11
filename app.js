@@ -12,6 +12,14 @@
   // Teks antara muka. Kandungan pelajar (tajuk, catatan, kapsyen) kekal dalam bahasa asal.
   var L = {
     ms: {
+      meta1: "Pameran dibuka 22 Disember 2026 | Undian ditutup 3 Januari 2027",
+      nav_all: "Semua Pameran", nav_about: "Tentang", nav_how: "Cara Mengundi", nav_report: "Aduan", nav_vote: "Undi Sekarang",
+      how_h: "Cara mengundi",
+      how: ["Pilih pameran yang anda mahu nilai.", "Tekan butang undi pada halaman pameran itu. Anda dibawa ke borang Google dan perlu log masuk dengan akaun Google.", "Nilaikan dua perkara dengan 1 hingga 5 bintang, iaitu Daya Tarikan Visual serta Impak dan Keterlibatan."],
+      how_n: "Satu akaun Google, satu undian bagi setiap pameran. Undian dibuka 22 Disember 2026 hingga 3 Januari 2027.",
+      bc_home: "Laman Utama", prev: "Pameran sebelumnya", next: "Pameran seterusnya", others: "Pameran lain",
+      lb_x: "Tutup", lb_p: "Foto sebelumnya", lb_n: "Foto seterusnya", zoom: "Besarkan foto",
+      menu: "Menu utama",
       tag: "Pameran foto dalam talian pelajar AK21903 Komunikasi Foto Digital, UMS. Konsep keunikan Sabah.",
       meta: "Pameran dibuka 22 Disember 2026<br>Undian pelawat ditutup 3 Januari 2027",
       ft_h: "Tentang laman ini",
@@ -45,6 +53,14 @@
       notfound: "Pameran ini tidak ditemui.", fail: "Data pameran tidak dapat dimuatkan. Cuba muat semula halaman."
     },
     en: {
+      meta1: "Exhibition opens 22 December 2026 | Voting closes 3 January 2027",
+      nav_all: "All Exhibitions", nav_about: "About", nav_how: "How to Vote", nav_report: "Report", nav_vote: "Vote Now",
+      how_h: "How to vote",
+      how: ["Choose the exhibition you want to rate.", "Press the vote button on that exhibition's page. You will be taken to a Google form and need to sign in with a Google account.", "Rate two things from 1 to 5 stars, namely Visual Appeal and Impact and Engagement."],
+      how_n: "One Google account, one vote per exhibition. Voting runs from 22 December 2026 to 3 January 2027.",
+      bc_home: "Home", prev: "Previous exhibition", next: "Next exhibition", others: "More exhibitions",
+      lb_x: "Close", lb_p: "Previous photo", lb_n: "Next photo", zoom: "Enlarge photo",
+      menu: "Main menu",
       tag: "Online photo exhibition by AK21903 Digital Photo Communication students, UMS. Concept: the uniqueness of Sabah.",
       meta: "Exhibition opens 22 December 2026<br>Visitor voting closes 3 January 2027",
       ft_h: "About this site",
@@ -133,6 +149,15 @@
     if (el) el.innerHTML = C.ADUAN_URL
       ? '<a href="' + esc(C.ADUAN_URL) + '" target="_blank" rel="noopener">' + T("aduan") + "</a> " + T("aduan2")
       : T("aduan0");
+    var nv = document.getElementById("nav"), h = base || "./";
+    if (nv) {
+      nv.setAttribute("aria-label", T("menu"));
+      nv.innerHTML = '<a href="' + h + '#pameran">' + esc(T("nav_all")) + '</a><a href="' + h + '#tentang">' + esc(T("nav_about")) + '</a><a href="' + h + '#cara">' + esc(T("nav_how")) + "</a>" +
+        (C.ADUAN_URL ? '<a href="' + esc(C.ADUAN_URL) + '" target="_blank" rel="noopener">' + esc(T("nav_report")) + "</a>" : "") +
+        '<a class="vote-link" href="' + h + '#pameran">' + esc(T("nav_vote")) + "</a>";
+    }
+    var fl = document.getElementById("flinks");
+    if (fl) fl.innerHTML = '<a href="' + h + '#pameran">' + esc(T("nav_all")) + '</a><a href="' + h + '#tentang">' + esc(T("nav_about")) + '</a><a href="' + h + '#cara">' + esc(T("nav_how")) + "</a>";
     var b = document.getElementById("banner");
     if (b) b.innerHTML = data && data.contoh ? '<div class="bar">' + T("banner") + "</div>" : "";
   }
@@ -152,7 +177,7 @@
       '<img src="' + esc(base + x.src) + '" alt="' + esc(cap) + '"' +
       (x.pos ? ' style="object-position:' + esc(x.pos) + '"' : "") + '></picture><div class="cover-in"><div class="cover-txt">' +
       '<p class="eyebrow">' + esc(T("eyebrow")) + "</p>" +
-      '<h2 class="cover-h">BIDIK Cerita Kita</h2><p class="cover-tag">' + esc(T("tag")) + "</p>" +
+      '<h1 class="cover-h">BIDIK Cerita Kita</h1><p class="cover-tag">' + esc(T("tag")) + "</p>" +
       '<p class="cover-meta">' + T("meta") + "</p>" +
       '<a class="btn primary" href="#pameran">' + esc(T("go")) + "</a></div>" +
       '<div class="cover-cap">' + (x.kredit ? '<span class="credit">' + esc(pick(x.kredit)) + "</span>" : "") +
@@ -207,7 +232,7 @@
   }
 
   function about() {
-    return '<section class="about" aria-labelledby="ab"><h2 id="ab">' + esc(T("about_h")) + "</h2>" +
+    return '<section class="about" id="tentang" aria-labelledby="ab"><h2 id="ab">' + esc(T("about_h")) + "</h2>" +
       T("about").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</section>";
   }
 
@@ -221,6 +246,20 @@
         if (b.emel) h = h.split(b.emel).join('<a href="mailto:' + esc(b.emel) + '">' + esc(b.emel) + "</a>");
         return "<p>" + h + "</p>";
       }).join("") + "</section>";
+  }
+
+  function how() {
+    return '<section class="how" id="cara" aria-labelledby="hw"><h2 id="hw" class="sec">' + esc(T("how_h")) + "</h2><ol>" +
+      T("how").map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol><p class=\"note\">" + esc(T("how_n")) + "</p></section>";
+  }
+
+  function reveal() {
+    var cs = app.querySelectorAll(".card");
+    if (!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(cs, function (c) { c.classList.add("rv"); io.observe(c); });
   }
 
   function cardsHtml() {
@@ -242,13 +281,14 @@
   function home() {
     var hasCover = !!(C.SAMPUL && C.SAMPUL.src);
     body.classList.toggle("is-home", hasCover);
-    app.innerHTML = cover() + about() + strip() + bio() +
+    app.innerHTML = cover() + about() + how() + strip() + bio() +
       '<h2 class="sec" id="pameran">' + esc(T("sec")) + "</h2>" +
       '<div class="tools"><div class="chips" role="group" aria-label="' + esc(T("filt")) + '">' + chipsHtml() +
       '</div><span class="spacer"></span><button type="button" id="reshuffle">' + esc(T("shuffle")) + "</button></div>" +
       '<p class="note">' + list.length + esc(T("note")) + "</p>" +
       '<div class="grid" id="grid">' + cardsHtml() + "</div>";
-    placeHeader();
+    var jl = document.getElementById("jalur"); if (jl) jl.innerHTML = "";
+    placeHeader(); reveal();
   }
 
   function refreshGrid() {
@@ -256,15 +296,20 @@
     var ch = app.querySelector(".chips");
     if (g) g.innerHTML = cardsHtml();
     if (ch) ch.innerHTML = chipsHtml();
+    reveal();
   }
 
   // ---------- halaman pameran ----------
+
+  var voteUrl = "";
+  var lbItems = [];
 
   function voteBox(e) {
     var now = Date.now();
     var buka = Date.parse(C.BUKA), tutup = Date.parse(C.TUTUP);
     var st, btn = "";
     var url = "";
+    voteUrl = "";
     if (C.VOTE_URL) {
       url = C.VOTE_URL + (C.VOTE_URL.indexOf("?") > -1 ? "&" : "?") + (C.VOTE_ENTRY ? encodeURIComponent(C.VOTE_ENTRY) + "=" + encodeURIComponent(e.kod) : "");
     }
@@ -272,49 +317,109 @@
     else if (!C.PRATONTON && now >= tutup) st = T("v_after");
     else if (!url) st = T("v_nourl");
     else {
-      btn = '<p><a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(T("v_btn")) + "</a></p>";
+      voteUrl = url;
+      btn = '<a class="btn primary big" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(T("v_btn")) + "</a>";
       st = C.PRATONTON ? T("v_prev") : "";
     }
-    return '<section class="vote" aria-labelledby="vt"><h3 id="vt">' + esc(T("v_h")) + "</h3>" +
+    return '<section class="vote" aria-labelledby="vt"><div class="vote-txt"><h2 id="vt" class="sec">' + esc(T("v_h")) + "</h2>" +
       '<p class="lead"><b>' + esc(T("v_lead")) + "</b></p>" +
-      '<p class="fine">' + esc(T("v_fine")) + "</p>" + btn +
-      (st ? '<p class="status">' + esc(st) + "</p>" : "") + "</section>";
+      '<p class="fine">' + esc(T("v_fine")) + "</p>" +
+      (st ? '<p class="status">' + esc(st) + "</p>" : "") + "</div>" + (btn ? '<div class="vote-act">' + btn + "</div>" : "") + "</section>";
   }
 
-  function shareBox(e) {
-    return '<section class="share"><button type="button" class="btn" id="share" data-url="' + esc(pageUrl(e.kod)) + '" data-title="' +
-      esc(e.tajuk + " | BIDIK Cerita Kita") + '">' + esc(T("share")) + '</button><span class="share-st" aria-live="polite"></span></section>';
+  function pager(e) {
+    var all = list.slice().sort(function (a, b) { return a.kod < b.kod ? -1 : 1; });
+    var i = all.map(function (x) { return x.kod; }).indexOf(e.kod);
+    var pv = i > 0 ? all[i - 1] : null, nx = i > -1 && i < all.length - 1 ? all[i + 1] : null;
+    return '<nav class="pn" aria-label="' + esc(T("others")) + '">' +
+      (pv ? '<a href="' + pageUrl(pv.kod) + '" rel="prev">← ' + esc(T("prev")) + "</a>" : "<span></span>") +
+      '<span class="pn-mid"><button type="button" class="btn" id="share" data-url="' + esc(pageUrl(e.kod)) + '" data-title="' + esc(e.tajuk + " | BIDIK Cerita Kita") + '">' + esc(T("share")) + '</button><span class="share-st" aria-live="polite"></span></span>' +
+      (nx ? '<a href="' + pageUrl(nx.kod) + '" rel="next">' + esc(T("next")) + " →</a>" : "<span></span>") + "</nav>";
+  }
+
+  function zoomBtn(e, n, f, cls) {
+    var idx = lbItems.length;
+    lbItems.push({ src: img(e.kod, n, false), alt: f.kapsyen });
+    return '<button type="button" class="zoomb ' + (cls || "") + '" data-zoom="' + idx + '" aria-label="' + esc(T("zoom")) + '"><img src="' + img(e.kod, n, false) + '" alt="' + esc(f.kapsyen) + '"' + (n > 2 ? ' loading="lazy"' : "") + "></button>";
   }
 
   function poster(e, n, label) {
     if ((e.tiada || []).indexOf(n) > -1) return "";
-    var f = e.foto[n - 1];
-    return '<figure class="poster"><span class="genre">' + esc(label) + '</span><a href="' + img(e.kod, n, false) + '" target="_blank" rel="noopener">' +
-      '<img src="' + img(e.kod, n, false) + '" alt="' + esc(f.kapsyen) + '"></a></figure>';
+    return '<figure class="poster"><span class="genre">' + esc(label) + "</span>" + zoomBtn(e, n, e.foto[n - 1], "") + "</figure>";
   }
 
   function journo(e, i) {
     var f = e.foto[i];
     var lab = T("rows");
     var rows = ROWS.map(function (k, j) {
-      return f[k] ? "<tr><th>" + esc(lab[j]) + "</th><td>" + esc(f[k]) + "</td></tr>" : "";
+      return f[k] ? "<div><dt>" + esc(lab[j]) + "</dt><dd>" + esc(f[k]) + "</dd></div>" : "";
     }).join("");
-    return '<article class="photo"><div class="frame"><img src="' + img(e.kod, i + 1, false) + '" alt="' + esc(f.kapsyen) +
-      '"' + (i ? ' loading="lazy"' : "") + '></div><div><span class="genre">' + esc(T("foto")) + (i + 1) +
-      '</span><p class="cap">' + esc(f.kapsyen) + '</p><table class="tech"><tbody>' + rows + "</tbody></table></div></article>";
+    return '<article class="photo ' + (i % 2 ? "rev" : "") + '"><div class="frame">' + zoomBtn(e, i + 1, f, "") + '</div><div class="ptxt"><span class="genre">' + esc(T("foto")) + (i + 1) +
+      '</span><p class="cap">' + esc(f.kapsyen) + '</p><dl class="tech">' + rows + "</dl></div></article>";
+  }
+
+  function jalur(e) {
+    var el = document.getElementById("jalur");
+    if (!el) return;
+    var pool = shuffle(list.filter(function (x) { return x.kod !== e.kod; })).slice(0, 6);
+    el.innerHTML = pool.length ? '<div class="jalur" aria-label="' + esc(T("others")) + '">' + pool.map(function (x) {
+      return '<a href="' + pageUrl(x.kod) + '" title="' + esc(x.tajuk) + '"><img src="' + img(x.kod, 1, true) + '" alt="' + esc(x.tajuk) + '" loading="lazy"></a>';
+    }).join("") + "</div>" : "";
   }
 
   function detail(e) {
     document.title = e.tajuk + " | " + e.pena + " | BIDIK Cerita Kita";
-    app.innerHTML = '<div class="back"><a class="btn" href="' + (base || "./") + '">' + esc(T("back")) + "</a></div>" +
-      '<section class="ex-head"><div class="kod">' + esc(e.kod) + " | " + esc(themeLabel(e.kat)) + "</div><h2>" + esc(e.tajuk) +
-      '</h2><p class="by">' + esc(T("by")) + esc(e.pena) + "</p>" + (e.isu ? '<p class="isu">' + esc(e.isu) + "</p>" : "") + "</section>" +
-      ((e.tiada || []).length > 1 ? "" : '<section class="opener">' + poster(e, 4, T("ad")) + poster(e, 3, T("psa")) + "</section>") +
-      (e.kredit ? '<p class="kredit">' + esc(T("kredit")) + esc(e.kredit) + "</p>" : "") +
-      '<section class="stmt-wrap"><h3 class="sec">' + esc(T("stmt")) + '</h3><p class="stmt">' + esc(e.cat) + "</p></section>" +
-      '<h3 class="sec">' + esc(T("journo")) + '</h3><section class="photos">' + journo(e, 0) + journo(e, 1) + "</section>" +
-      voteBox(e) + shareBox(e);
+    lbItems = [];
+    var h = base || "./";
+    var ps = (e.tiada || []).length > 1 ? "" : poster(e, 4, T("ad")) + poster(e, 3, T("psa"));
+    var np = (ps.match(/<figure/g) || []).length;
+    var phtml = journo(e, 0) + journo(e, 1);
+    var intro = '<section class="intro n' + np + '">' + (np ? '<div class="posters">' + ps + "</div>" : "") +
+      '<div class="stmt-wrap"><h2 class="sec">' + esc(T("stmt")) + '</h2><p class="stmt">' + esc(e.cat) + "</p>" +
+      (e.kredit ? '<p class="kredit">' + esc(T("kredit")) + esc(e.kredit) + "</p>" : "") + "</div></section>";
+    var vb = voteBox(e);
+    app.innerHTML = '<nav class="crumb" aria-label="Breadcrumb"><a href="' + h + '">' + esc(T("bc_home")) + '</a> <span aria-hidden="true">›</span> <a href="' + h + '#pameran">' + esc(themeLabel(e.kat)) + '</a> <span aria-hidden="true">›</span> <span>' + esc(e.kod) + "</span></nav>" +
+      '<section class="ex-head"><h1>' + esc(e.tajuk) + '</h1><p class="by"><span class="kat">' + esc(themeLabel(e.kat)) + "</span> " + esc(T("by")) + "<b>" + esc(e.pena) + "</b> | " + esc(e.kod) + "</p>" +
+      (e.isu ? '<p class="isu">' + esc(e.isu) + "</p>" : "") + "</section>" +
+      intro +
+      '<h2 class="sec ruled">' + esc(T("journo")) + '</h2><section class="photos">' + phtml + "</section>" +
+      vb + pager(e) +
+      (voteUrl ? '<div class="votebar"><a class="btn primary" href="' + esc(voteUrl) + '" target="_blank" rel="noopener">' + esc(T("v_btn")) + "</a></div>" : "");
+    body.classList.toggle("has-votebar", !!voteUrl);
+    jalur(e);
   }
+
+  // ---------- lightbox ----------
+  var lbi = 0;
+  function lbEnsure() {
+    var d = document.getElementById("lb");
+    if (d) return d;
+    d = document.createElement("dialog");
+    d.id = "lb";
+    d.className = "lb";
+    d.innerHTML = '<button type="button" class="lb-x" data-lb="x"></button><button type="button" class="lb-n lb-p" data-lb="p">‹</button><figure><img alt=""></figure><button type="button" class="lb-n lb-nx" data-lb="n">›</button>';
+    d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
+    document.body.appendChild(d);
+    return d;
+  }
+  function lbShow(i) {
+    var d = lbEnsure(), it = lbItems[i];
+    if (!it) return;
+    lbi = i;
+    d.querySelector("img").src = it.src;
+    d.querySelector("img").alt = it.alt;
+    d.querySelector(".lb-x").textContent = T("lb_x");
+    d.querySelector(".lb-p").setAttribute("aria-label", T("lb_p"));
+    d.querySelector(".lb-nx").setAttribute("aria-label", T("lb_n"));
+    d.querySelector(".lb-p").hidden = d.querySelector(".lb-nx").hidden = lbItems.length < 2;
+    if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  }
+  document.addEventListener("keydown", function (ev) {
+    var d = document.getElementById("lb");
+    if (!d || !d.open) return;
+    if (ev.key === "ArrowRight") lbShow((lbi + 1) % lbItems.length);
+    else if (ev.key === "ArrowLeft") lbShow((lbi - 1 + lbItems.length) % lbItems.length);
+  });
 
   function share(btn) {
     var url = btn.getAttribute("data-url"), title = btn.getAttribute("data-title");
@@ -350,6 +455,12 @@
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest("button");
     if (!t) return;
+    if (t.hasAttribute("data-zoom")) { lbShow(+t.getAttribute("data-zoom")); return; }
+    if (t.hasAttribute("data-lb")) {
+      var k = t.getAttribute("data-lb"), dl = document.getElementById("lb");
+      if (k === "x") dl.close(); else if (k === "n") lbShow((lbi + 1) % lbItems.length); else lbShow((lbi - 1 + lbItems.length) % lbItems.length);
+      return;
+    }
     if (t.getAttribute("data-lang")) {
       lang = t.getAttribute("data-lang");
       try { localStorage.setItem("bidik_lang", lang); } catch (e) {}
