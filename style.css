@@ -252,3 +252,11 @@ footer a:hover{color:#fff}
 .foot-links #flinks{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
 .foot-links #flinks a{text-decoration:none}
 @media (prefers-reduced-motion: reduce){.card.rv{opacity:1;transform:none;transition:none}.jalur img,.card img{transition:none}}
+
+/* sampul: kontras teks dan muat dalam skrin pertama */
+.cover{height:clamp(500px,calc(100svh - 250px),660px);min-height:500px}
+.cover::after{background:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,.28) 42%,rgba(8,12,14,.72) 68%,rgba(8,12,14,.9) 100%)}
+.cover-h{text-shadow:0 2px 22px rgba(0,0,0,.6)}
+.cover-tag,.cover-meta{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.cover-meta{opacity:1}
+@media (max-width:760px){.cover{height:clamp(480px,calc(100svh - 300px),600px)}.cover::after{background:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,.3) 40%,rgba(8,12,14,.78) 68%,rgba(8,12,14,.92) 100%)}}
