@@ -264,3 +264,5 @@ footer a:hover{color:#fff}
 /* penapis dua aras */
 .chips .subchips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 0 14px;border-left:2px solid var(--accent);margin-top:4px}
 .chips .subchips .chip{font-size:13px}
+.about .refh{font-family:var(--display);font-size:16px;margin:14px 0 6px}
+.about .ref{font-size:14px;color:var(--muted);margin:0 0 6px;padding-left:1.5em;text-indent:-1.5em;overflow-wrap:anywhere}

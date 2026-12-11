@@ -28,10 +28,10 @@
       aduan: "Hantar aduan atau permintaan buang foto", aduan2: "(tindakan dalam 24 jam).",
       aduan0: "Untuk aduan atau permintaan buang foto, hubungi pensyarah kursus.",
       banner: "<b>Data contoh.</b> Semua pameran, nama pena dan foto di sini ialah contoh untuk menguji laman. Bukan karya pelajar.",
-      about_h: "Tentang BIDIK Cerita Kita",
+      about_h: "Tentang BIDIK Cerita Kita", ref_h: "Rujukan",
       about: [
         "BIDIK Cerita Kita ialah pameran foto dalam talian oleh pelajar kursus AK21903 Komunikasi Foto Digital, Program Komunikasi, Fakulti Sains Sosial dan Kemanusiaan, Universiti Malaysia Sabah, Semester 1 Sesi 2026/2027.",
-        "Setiap pelajar memilih satu daripada enam tema yang ditetapkan, iaitu flora dan fauna, budaya, cara hidup, kraf, makanan dan motif etnik, lalu menampilkan keunikan Sabah melalui tema itu. Kisahnya disampaikan melalui dua foto kewartawanan. Setiap pelajar turut menghasilkan iklan khidmat masyarakat dan iklan pameran.",
+        "Setiap pelajar memilih satu daripada enam tema yang ditetapkan, iaitu flora dan fauna, budaya, cara hidup, kraf, makanan dan motif etnik, lalu menampilkan keunikan Sabah melalui tema itu. Dalam penapis, tema Budaya menghimpunkan warisan dan tradisi, cara hidup, kraf, makanan dan motif etnik, selaras dengan pengertian budaya yang merangkumi amalan, ekspresi, pengetahuan dan kemahiran sesebuah masyarakat (Tylor, 1871; UNESCO, 2003). Kisahnya disampaikan melalui dua foto kewartawanan. Setiap pelajar turut menghasilkan iklan khidmat masyarakat dan iklan pameran.",
         "Pameran ini memberi pelajar pengalaman sebenar mempamerkan karya kepada khalayak umum, bukan hanya kepada pensyarah. Pelawat boleh menilai pameran melalui undian dari 22 Disember 2026 hingga 3 Januari 2027.",
         "Semua karya dipaparkan di bawah nama pena. Individu dalam foto telah memberi kebenaran kepada jurugambar."],
       hero: "Foto pembuka", eyebrow: "Pameran foto dalam talian", go: "Lihat pameran", lensa: "Sabah dalam lensa", lensa_n: "Foto-foto ini dirakam oleh pensyarah kursus pada 2018, dari Bukit Perahu dan Kundasang hingga Likas. Setiap satunya hanya sudut kecil Sabah, namun bersama-sama ia menunjukkan betapa kaya dan uniknya tempat kita untuk diceritakan. Itulah semangat BIDIK Cerita Kita, iaitu membidik keunikan Sabah dengan lensa sendiri. Klik foto untuk membaca kisah di sebaliknya.", info: "Tentang foto ini", src: "Sumber", close: "Tutup",
@@ -69,10 +69,10 @@
       aduan: "Send a complaint or a photo removal request", aduan2: "(action within 24 hours).",
       aduan0: "For complaints or photo removal requests, contact the course lecturer.",
       banner: "<b>Sample data.</b> All exhibitions, pen names and photos here are samples for testing the site. They are not student work.",
-      about_h: "About BIDIK Cerita Kita",
+      about_h: "About BIDIK Cerita Kita", ref_h: "References",
       about: [
         "BIDIK Cerita Kita is an online photo exhibition by students of AK21903 Digital Photo Communication, Communication Programme, Faculty of Social Sciences and Humanities, Universiti Malaysia Sabah, Semester 1 of the 2026/2027 session.",
-        "Each student chose one of six set themes, namely flora and fauna, culture, way of life, craft, food and ethnic motifs, and used it to show the uniqueness of Sabah. The story is told through two photojournalism photos. Each student also produced a public service announcement and an exhibition advertisement.",
+        "Each student chose one of six set themes, namely flora and fauna, culture, way of life, craft, food and ethnic motifs, and used it to show the uniqueness of Sabah. In the filter, the Culture theme groups heritage and tradition, way of life, craft, food and ethnic motifs, in line with an understanding of culture that covers the practices, expressions, knowledge and skills of a society (Tylor, 1871; UNESCO, 2003). The story is told through two photojournalism photos. Each student also produced a public service announcement and an exhibition advertisement.",
         "The exhibition gives students real experience of presenting their work to the public, not only to their lecturer. Visitors can rate the exhibitions by voting from 22 December 2026 to 3 January 2027.",
         "All works are shown under pen names. People who appear in the photos gave their permission to the photographers."],
       hero: "Opening photo", eyebrow: "Online photo exhibition", go: "See the exhibitions", lensa: "Sabah through the lens", lensa_n: "These photos were taken by the course lecturer in 2018, from Bukit Perahu and Kundasang to Likas. Each is only a small corner of Sabah, yet together they show how rich and unique our place is to tell stories about. That is the spirit of BIDIK Cerita Kita, which is to aim at the uniqueness of Sabah through our own lens. Click a photo to read the story behind it.", info: "About this photo", src: "Sources", close: "Close",
@@ -234,7 +234,10 @@
 
   function about() {
     return '<section class="about" id="tentang" aria-labelledby="ab"><h2 id="ab">' + esc(T("about_h")) + "</h2>" +
-      T("about").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</section>";
+      T("about").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+      '<h3 class="refh">' + esc(T("ref_h")) + "</h3>" +
+      '<p class="ref">Tylor, E. B. (1871). <i>Primitive culture: Researches into the development of mythology, philosophy, religion, language, art, and custom</i> (Vol. 1). John Murray.</p>' +
+      '<p class="ref">UNESCO. (2003). <i>Convention for the safeguarding of the intangible cultural heritage</i>. <a href="https://ich.unesco.org/en/convention" target="_blank" rel="noopener">https://ich.unesco.org/en/convention</a></p></section>';
   }
 
   function bio() {
