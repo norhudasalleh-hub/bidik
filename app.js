@@ -97,6 +97,8 @@
 
   var lang = "ms";
   try { var sv = localStorage.getItem("bidik_lang"); if (L[sv]) lang = sv; } catch (e) {}
+  // TEKS: config.js boleh menindih teks antara muka (digunakan oleh laman Seksyen 701). Seksyen 1 tiada TEKS.
+  if (C.TEKS) { Object.keys(C.TEKS).forEach(function (lg) { if (L[lg]) Object.keys(C.TEKS[lg]).forEach(function (k) { L[lg][k] = C.TEKS[lg][k]; }); }); }
   function T(k) { return (L[lang] && L[lang][k] != null) ? L[lang][k] : L.ms[k]; }
   function themeLabel(t) { var i = THEMES.indexOf(t); return i > -1 ? T("themes")[i] : t; }
 
