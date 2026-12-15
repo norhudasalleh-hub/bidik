@@ -300,7 +300,7 @@ window.BIDIK = {
       "papar": false
     }
   ],
-  "PRATONTON": true,
+  "PRATONTON": false,
   "BIO": {
     "emel": "norhudasalleh@ums.edu.my",
     "h": {
