@@ -1,6 +1,6 @@
 // Tetapan laman BIDIK Cerita Kita. Ubah di sini sahaja.
 // GOATCOUNTER: kod GoatCounter. VOTE_URL dan VOTE_ENTRY: borang undian dan medan kod pameran.
-// ADUAN_URL: borang aduan. BUKA dan TUTUP: tempoh undian (UTC+8; TUTUP ialah permulaan 4 Jan 2027).
+// ADUAN_URL: borang aduan. BUKA dan TUTUP: tempoh undian (UTC+8), selari dengan borang Google (tutup 3 Jan 2027, 11.45 malam).
 // SAMPUL: foto pembuka (src untuk komputer, srcM untuk telefon). HERO: jalur Sabah dalam lensa (papar:false menyembunyikan foto).
 // BIO: bahagian pensyarah. PRATONTON: true menunjukkan butang undi sentiasa. Tetapkan false sebelum dibuka kepada umum.
 window.BIDIK = {
@@ -8,8 +8,8 @@ window.BIDIK = {
   "VOTE_URL": "https://docs.google.com/forms/d/1me4qGJ8ul3MDaL5CEBjBp2ZQlO0jTD5E8g35q3Oc8yc/viewform?usp=pp_url",
   "VOTE_ENTRY": "entry.1972791963",
   "ADUAN_URL": "https://docs.google.com/forms/d/10LsOC8aPmj71sL9nXQ1OttahBGBRhVWUrq2qW0zYoMg/viewform",
-  "BUKA": "2026-12-22T00:00:00+08:00",
-  "TUTUP": "2027-01-04T00:00:00+08:00",
+  "BUKA": "2026-12-22T08:00:00+08:00",
+  "TUTUP": "2027-01-03T23:45:00+08:00",
   "SAMPUL": {
     "src": "img/laman/sampul.jpg",
     "srcM": "img/laman/sampul-m.jpg",

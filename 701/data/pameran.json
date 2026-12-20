@@ -1,6 +1,58 @@
 {
  "pameran": [
   {
+   "id": "bidik-074",
+   "kod": "BIDIK-074",
+   "pena": "SasaParilla",
+   "tajuk": "Nadi Kraf Warisan Pasar Filipina",
+   "kat": "Kraf",
+   "cat": "Kelangsungan kraf mutiara dan manik di Pasar Filipina, Kota Kinabalu, penting untuk mengekalkan kemahiran kerja tangan tradisional dan identiti budaya Sabah. Isu ini wajar diberi perhatian kerana ketelitian penghasilan di sebalik setiap hasil kraf sering terlepas pandang apabila pembeli hanya melihat harga akhir. Empat foto ini menyampaikan kisah tersebut secara menyeluruh. Dua foto kewartawanan merakam suasana urus niaga sebenar di gerai serta proses kemahiran tangan menggunakan pliar kecil. Foto PSA menonjolkan ketekunan kerja tangan yang memerlukan kesabaran dan ketelitian. Manakala foto pengiklanan memaparkan keindahan hasil produk kraf untuk mengajak pelawat menghayati keseluruhan kisah pameran.",
+   "isu": "Seni Pembuatan dan Ketelitian Kraf Aksesori Mutiara oleh Usahawan tempatan di Pasar Filipina, Kota Kinabalu.",
+   "kredit": "Foto 3: fon Playfair Display dan fon Forum untuk slogan. Foto 4: fon Radley untuk slogan dan fon Frasa Display untuk maklumat diri dan slogan. (Canva, elemen percuma Canva, mengikut syarat kandungan percuma Canva.)",
+   "foto": [
+    {
+     "kapsyen": "Seorang Pengusaha Kraftangan melayan pelanggan di gerai kraftangannya di Pasar Filipina, Kota Kinabalu, Sabah pada Selasa, 8 Oktober 2026.",
+     "peranti": "iPhone 13",
+     "iso": "100",
+     "pengatup": "1/100s",
+     "bukaan": "26mm",
+     "tarikh": "8 Oktober 2026",
+     "lokasi": "Pasar Filipina, Kota Kinabalu, Sabah",
+     "suntingan": "Suntingan Asas"
+    },
+    {
+     "kapsyen": "Pasar Filipina, Kota Kinabalu: Tangan peniaga menggunakan pliar kecil untuk menyambung untaian mutiara tiram dan manik di atas alas kerja gerai.",
+     "peranti": "iPhone 13",
+     "iso": "64",
+     "pengatup": "1/100s",
+     "bukaan": "26mm",
+     "tarikh": "8 Oktober 2026",
+     "lokasi": "Pasar Filipina, Kota Kinabalu, Sabah",
+     "suntingan": "Suntingan Asas"
+    },
+    {
+     "kapsyen": "Pasar Filipina, Kota Kinabalu: Proses merangkai dan melaraskan untaian mutiara tiram serta peralatan kerja di atas kain biru dengan lataran pameran kraf.",
+     "peranti": "iPhone 13",
+     "iso": "64",
+     "pengatup": "1/100s",
+     "bukaan": "26mm",
+     "tarikh": "8 Oktober 2026",
+     "lokasi": "Pasar Filipina, Kota Kinabalu, Sabah",
+     "suntingan": "Suntingan Asas dan Pengcahayaan"
+    },
+    {
+     "kapsyen": "Rak Pameran gelang mutiara tiram dan manik berwarna-warni di gerai kraf dengan ruangan teks pameran BIDIK-074 oleh SasaParilla.",
+     "peranti": "iPhone 13",
+     "iso": "64",
+     "pengatup": "1/100s",
+     "bukaan": "26mm",
+     "tarikh": "8 Oktober 2026",
+     "lokasi": "Pasar Filipina, Kota Kinabalu, Sabah",
+     "suntingan": "Suntingan Asas dan Pengcahayaan"
+    }
+   ]
+  },
+  {
    "id": "bidik-075",
    "kod": "BIDIK-075",
    "pena": "Juzelle",

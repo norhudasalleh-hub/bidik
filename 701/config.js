@@ -3,11 +3,11 @@
 // PRATONTON diwarisi daripada Seksyen 1, jadi tetapkan false di akar sebelum binaan akhir.
 window.BIDIK = {
   "GOATCOUNTER": "bidikums",
-  "VOTE_URL": "https://docs.google.com/forms/d/1QB4nEabsODeDl14YCtjQhnds3lO0A9gqBnru52eJPnI/viewform?usp=pp_url",
+  "VOTE_URL": "https://docs.google.com/forms/d/1me4qGJ8ul3MDaL5CEBjBp2ZQlO0jTD5E8g35q3Oc8yc/viewform?usp=pp_url",
   "VOTE_ENTRY": "entry.1972791963",
   "ADUAN_URL": "https://docs.google.com/forms/d/10LsOC8aPmj71sL9nXQ1OttahBGBRhVWUrq2qW0zYoMg/viewform",
-  "BUKA": "2026-12-22T00:00:00+08:00",
-  "TUTUP": "2027-01-04T00:00:00+08:00",
+  "BUKA": "2026-12-22T08:00:00+08:00",
+  "TUTUP": "2027-01-03T23:45:00+08:00",
   "SAMPUL": {
     "src": "img/laman/sampul.jpg",
     "srcM": "img/laman/sampul-m.jpg",
@@ -298,7 +298,7 @@ window.BIDIK = {
       "papar": false
     }
   ],
-  "PRATONTON": true,
+  "PRATONTON": false,
   "BIO": {
     "emel": "norhudasalleh@ums.edu.my",
     "h": {
